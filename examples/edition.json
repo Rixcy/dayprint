@@ -1,0 +1,48 @@
+{
+  "title": "The Night Mail",
+  "day": "2026-04-17",
+  "layout": "broadsheet",
+  "art": "train",
+  "stories": [
+    {
+      "section": "On the move",
+      "title": "Sleep in the Alps, wake by the sea",
+      "text": "The 22:04 sleeper is back. Board in the snow and reach the Adriatic by breakfast.",
+      "byline": "Travel desk",
+      "date": "2026-04-17",
+      "url": "https://example.org/#night-train"
+    },
+    {
+      "section": "Your desk",
+      "title": "One last fix before launch",
+      "text": "You fixed keyboard navigation in search. One review stands between the new page and Monday’s release.",
+      "byline": "Project journal",
+      "date": "2026-04-16",
+      "url": "https://example.org/#search"
+    },
+    {
+      "section": "AI watch",
+      "title": "A field guide that listens",
+      "text": "A new birding app can tell a wren from a warbler by ear. Its tiny audio model works even where phone reception ends.",
+      "byline": "Research desk",
+      "date": "2026-04-16",
+      "url": "https://example.org/#birdsong"
+    },
+    {
+      "section": "In the world",
+      "title": "A new life for the old lighthouse",
+      "text": "The keeper’s cottage now has twelve bunks and a lab. Its first guests are divers mapping the return of a kelp forest.",
+      "byline": "Coastal review",
+      "date": "2026-04-17",
+      "url": "https://example.org/#lighthouse"
+    },
+    {
+      "section": "Science",
+      "title": "Listening for the first stars",
+      "text": "In a valley quiet enough to hear a bicycle bell a mile away, a new array of radio dishes is listening for traces of the early universe.",
+      "byline": "The observatory",
+      "date": "2026-04-15",
+      "url": "https://example.org/#first-stars"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+/.agents/skills/printing-the-day/
+.amp/
+.dayprint/
+*.sqlite3*
+latest.html
+/paper.html
