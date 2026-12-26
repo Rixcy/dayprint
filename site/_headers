@@ -1,0 +1,12 @@
+/*
+  Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+
+# Keep Cloudflare from injecting third-party scripts into the sample page.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# Reuse the cover artwork as readers switch between sample editions.
+/assets/*
+  Cache-Control: public, max-age=3600

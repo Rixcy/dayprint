@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayprint · A daily newspaper for one</title>
+  <meta name="description" content="Turn world news, AI releases and an optional work recap into your own illustrated newspaper. Read four sample editions or set up Dayprint with your agent or Python.">
+  <link rel="canonical" href="https://dayprint.rickbooth.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dayprint · A daily newspaper for one">
+  <meta property="og:description" content="A personal paper for world news, AI releases and your work. Pick a layout and read a sample edition.">
+  <meta property="og:url" content="https://dayprint.rickbooth.me/">
+  <meta property="og:image" content="https://dayprint.rickbooth.me/dayprint.jpg">
+  <meta property="og:image:alt" content="Dayprint’s magazine, broadsheet and comic strip side by side">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/newsreader.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/italic-light.woff2" crossorigin>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="read" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  </svg>
+  <header class="bar wrap">
+    <a class="logo" href="#top"><img src="mark.svg" alt="" width="44" height="38">Dayprint</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#install">Get Dayprint <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">A daily newspaper <em>for one.<svg viewBox="0 0 268 20" aria-hidden="true"><path d="M3 16C65 2 194-5 264 9c3 1 1 4-3 4C198 6 102 6 5 19c-4 1-7-2-2-3"/></svg></em></h1>
+      <p>Dayprint is a skill for your AI agent. Turn world news, AI releases and your work into one illustrated edition.</p>
+      <div id="editions" class="newsstand">
+        <fieldset class="switch layouts" aria-label="Sample layout">
+          <label><input type="radio" name="layout" checked><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 11h4v6H7zm8 0h2m-2 3h2m-2 3h2"/></svg>Broadsheet</label>
+          <label><input type="radio" name="layout"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="1.5"/><path d="M8 6h8m-11.5 9 5-5 6 6m-2-2 3-3 3 3M8 18h5"/></svg>Magazine</label>
+          <label><input type="radio" name="layout"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m15 3-5 18M2 10h11m-1 4h10"/></svg>Comic strip</label>
+          <label><input type="radio" name="layout"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Briefing</label>
+        </fieldset>
+        <span class="hint" aria-hidden="true">Click to read<svg viewBox="0 0 142 56"><path d="M138 3C131 47 59 30 6 47m10-14L5 47l16 5"/></svg></span>
+        <div class="rack"><!-- proofs --></div>
+        <button class="read" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#read"/></svg>Read a sample</button>
+      </div>
+    </section>
+
+    <section id="how" class="wrap section">
+      <div>
+        <h2>How it works</h2>
+        <ol>
+          <li><h3>Design your front page.</h3>
+            <p>Name your paper. Pick one of four layouts or set the type, ink colour and columns yourself.</p></li>
+          <li><h3>Choose your sources.</h3>
+            <p>Follow AI, technology, science or world news. Want a work recap? Tell your agent which repos, channels or pages it can read.</p></li>
+          <li><h3>Ask for today’s edition.</h3>
+            <p>Say “Print my Dayprint” or print from public feeds with Python. Read it in your browser, save an offline copy or print it on paper.</p></li>
+        </ol>
+      </div>
+      <figure>
+        <a href="setup.jpg" aria-label="Enlarge the setup wizard screenshot"><img src="setup.jpg" loading="lazy" width="1540" height="963" alt="Dayprint’s setup wizard with Comic strip selected and a live preview of a fox reporting four stories"></a>
+        <figcaption>The local setup wizard, with a preview of the comic strip.</figcaption>
+      </figure>
+    </section>
+
+    <section id="install" class="wrap section">
+      <div>
+        <h2>Get Dayprint</h2>
+        <p>Both options need a browser and Python 3.10 or newer with time zone data.</p>
+        <p class="access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span>Private preview. To install, you’ll need access to <a href="https://github.com/Rixcy/dayprint">Rixcy/dayprint on GitHub</a>. Anyone can <a href="#editions">read the samples</a>.</span></p>
+      </div>
+      <div class="instructions">
+        <fieldset class="switch" aria-label="Installation method">
+          <label><input type="radio" name="method" checked>With an agent</label>
+          <label><input type="radio" name="method">Python only</label>
+        </fieldset>
+        <div id="agent">
+          <p>For Claude Code, Codex, Cursor, GitHub Copilot CLI, OpenCode or Amp, run this in your project folder with Git and Node.js 22.20+.</p>
+          <div class="command"><code>npx skills add Rixcy/dayprint</code><button aria-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p>Choose your agent and <strong>Project</strong> if prompted. In a new chat, say <strong>“Print my Dayprint.”</strong> Save your setup in the browser, then ask again to get your paper.</p>
+        </div>
+        <div id="python">
+          <p>For public news without an agent, <a href="https://github.com/Rixcy/dayprint/archive/refs/heads/main.zip">download the ZIP</a> and unpack it. In the folder containing the README, run:</p>
+          <div class="command"><code>cd skills/printing-the-day/scripts
+python3 dayprint.py serve</code><button aria-label="Copy Python commands"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p>Choose a layout and at least one news topic. Select <strong>Save setup</strong>, then <strong>Print from public feeds</strong>. Run the second command again to reopen your archive.</p>
+        </div>
+        <span role="status"></span>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section">
+      <div>
+        <h2>Questions</h2>
+        <img src="assets/coffee.webp" width="416" height="260" alt="">
+      </div>
+      <div>
+        <details>
+          <summary>What can Dayprint read?</summary>
+          <p>The public edition draws from ten feeds, including BBC News, NASA and OpenAI. Work sources are off by default. You can let your agent use its existing connections for a specific scope, like your pull requests in one repository. Setup doesn’t read your accounts.</p>
+        </details>
+        <details>
+          <summary>Where does my paper live?</summary>
+          <p>Dayprint saves your settings and archive on the machine running it. When your agent writes an edition, it sees your preferences and the material it gathers. Keep your archive and exports private. Turning a source off won’t erase past coverage.</p>
+        </details>
+        <details>
+          <summary>Do I need an AI subscription?</summary>
+          <p>No. Python can print from public feeds without a model or an API key. If you use an agent for a personalised edition, its usual usage and fees apply.</p>
+        </details>
+        <details>
+          <summary>Can I print more than once a day?</summary>
+          <p>Yes. Update the latest edition, keep it and print another, or preview tomorrow with what’s known now. Open the date in the reader to revisit earlier editions.</p>
+        </details>
+        <details>
+          <summary>Can it be ready every morning?</summary>
+          <p>Use your own scheduler after setup. From the scripts folder, <code>python3 dayprint.py print --action daily</code> prints a public edition if you don’t have one yet. For work coverage, schedule “Print my Dayprint with --action daily” in your agent instead.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bar wrap">
+    <a class="logo" href="#top"><img src="mark.svg" alt="" width="44" height="38">Dayprint</a>
+    <span>By Rick Booth · <a href="licenses.txt">Licences</a></span>
+    <a href="#install">Get Dayprint <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog aria-labelledby="sample-title">
+    <div class="controls">
+      <button aria-label="Previous layout"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span id="sample-title" aria-live="polite"></span>
+      <button aria-label="Next layout"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button aria-label="Close sample" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <div class="reading"></div>
+  </dialog>
+</body>
+</html>
