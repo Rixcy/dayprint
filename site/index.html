@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dayprint · A daily newspaper for one</title>
-  <meta name="description" content="Turn world news, AI releases and an optional work recap into your own illustrated newspaper. Read four sample editions or set up Dayprint with your agent or Python.">
+  <meta name="description" content="Turn world news, AI releases and an optional work recap into an illustrated newspaper. Try a one-off prompt in your AI chat or install Dayprint for daily editions.">
   <link rel="canonical" href="https://dayprint.rickbooth.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dayprint · A daily newspaper for one">
@@ -16,6 +16,7 @@
   <link rel="icon" href="mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/italic-light.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/dmsans.woff2" crossorigin>
   <link rel="stylesheet" href="paper.css">
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
@@ -31,7 +32,8 @@
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
-      <a class="cta" href="#install">Get Dayprint <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#install">Install</a>
+      <a class="cta" href="#demo">Try it once <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
 
@@ -49,6 +51,41 @@
         <span class="hint" aria-hidden="true">Click to read<svg viewBox="0 0 142 56"><path d="M138 3C131 47 59 30 6 47m10-14L5 47l16 5"/></svg></span>
         <div class="rack"><!-- proofs --></div>
         <button class="read" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#read"/></svg>Read a sample</button>
+      </div>
+    </section>
+
+    <section id="demo" class="wrap section" aria-labelledby="demo-title">
+      <div>
+        <h2 id="demo-title">Try it <em>once.</em></h2>
+        <p>Paste the prompt into your AI chat. The Dayprint skill uses the sample’s layout and artwork. Without the skill, ChatGPT or Claude can make a preview in the same style.</p>
+        <div class="choices">
+          <div class="layout-row">
+            <span id="layout-label">Layout</span>
+            <button aria-haspopup="dialog"><svg aria-hidden="true"><use href="#read"/></svg>Read sample</button>
+          </div>
+          <fieldset class="switch" aria-labelledby="layout-label"></fieldset>
+          <label for="topics">Topics</label>
+          <input id="topics" type="text" maxlength="120" value="World news, AI releases" placeholder="Top stories" autocomplete="off">
+          <div class="copy-row">
+            <button class="cta" data-copy="#prompt"><svg aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button>
+            <span role="status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="slip" data-layout="broadsheet">
+        <div class="mast" aria-hidden="true">The Night Mail</div>
+        <div class="rule"><span>Your prompt</span><span id="prompt-layout">Broadsheet</span></div>
+        <div id="prompt">
+          <p>Make a one-off <strong>Dayprint</strong> edition of “<span id="paper-name">The Night Mail</span>” for today.<br>Topics: <span id="coverage">World news, AI releases</span></p>
+          <p>If you have the printing-the-day skill, use dayprint.py render and return one offline HTML file. Skip installation, setup and archiving.</p>
+          <p data-layout="broadsheet">Use the broadsheet layout: a blackletter masthead, a woodcut of a train beside the lead, blue rules and three columns below.</p>
+          <p data-layout="magazine" hidden>Use the magazine layout: a full-bleed illustrated cover with a radio dish, a cream masthead, an italic cover line and two columns.</p>
+          <p data-layout="comic" hidden>Use the comic layout: an original fox reporter, one halftone panel per story, headlines in speech balloons and factual captions.</p>
+          <p data-layout="brief" hidden>Use the brief layout: numbered stories in one column, dark green ink, fine rules and a lighthouse in a circular frame.</p>
+          <p>Find up to four verified stories from the past 24 hours. Use only public sources. Don’t access my accounts. If you can’t browse, ask me to paste dated articles and links first.</p>
+          <p>Give each story a headline and two sentences on what happened and why it matters. Link to the original source with its publication date.</p>
+          <p>If you can’t run Dayprint, label the result “Dayprint-style preview”. Use printable, mobile-friendly HTML with inline CSS and original SVG art, no scripts or external assets. If you can’t create files, lay it out in chat.</p>
+        </div>
       </div>
     </section>
 
@@ -74,7 +111,7 @@
       <div>
         <h2>Get Dayprint</h2>
         <p>Both options need a browser and Python 3.10 or newer with time zone data.</p>
-        <p class="access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span>Private preview. To install, you’ll need access to <a href="https://github.com/Rixcy/dayprint">Rixcy/dayprint on GitHub</a>. Anyone can <a href="#editions">read the samples</a>.</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span>Private preview. To install, you’ll need access to <a href="https://github.com/Rixcy/dayprint">Rixcy/dayprint on GitHub</a>. Anyone can <a href="#demo">try the prompt</a> or <a href="#editions">read the samples</a>.</span></p>
       </div>
       <div class="instructions">
         <fieldset class="switch" aria-label="Installation method">
@@ -83,13 +120,13 @@
         </fieldset>
         <div id="agent">
           <p>For Claude Code, Codex, Cursor, GitHub Copilot CLI, OpenCode or Amp, run this in your project folder with Git and Node.js 22.20+.</p>
-          <div class="command"><code>npx skills add Rixcy/dayprint</code><button aria-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <div class="command"><code>npx skills add Rixcy/dayprint</code><button data-copy="#agent code" aria-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
           <p>Choose your agent and <strong>Project</strong> if prompted. In a new chat, say <strong>“Print my Dayprint.”</strong> Save your setup in the browser, then ask again to get your paper.</p>
         </div>
         <div id="python">
           <p>For public news without an agent, <a href="https://github.com/Rixcy/dayprint/archive/refs/heads/main.zip">download the ZIP</a> and unpack it. In the folder containing the README, run:</p>
           <div class="command"><code>cd skills/printing-the-day/scripts
-python3 dayprint.py serve</code><button aria-label="Copy Python commands"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+python3 dayprint.py serve</code><button data-copy="#python code" aria-label="Copy Python commands"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
           <p>Choose a layout and at least one news topic. Select <strong>Save setup</strong>, then <strong>Print from public feeds</strong>. Run the second command again to reopen your archive.</p>
         </div>
         <span role="status"></span>
@@ -135,8 +172,9 @@ python3 dayprint.py serve</code><button aria-label="Copy Python commands"><svg a
   <dialog aria-labelledby="sample-title">
     <div class="controls">
       <button aria-label="Previous layout"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <span id="sample-title" aria-live="polite"></span>
+      <span id="sample-title" aria-live="polite"><span></span> <small>Fictional sample</small></span>
       <button aria-label="Next layout"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <a href="#demo">Use <span>this </span>layout</a>
       <button aria-label="Close sample" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
     </div>
     <div class="reading"></div>

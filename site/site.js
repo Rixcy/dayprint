@@ -4,34 +4,64 @@ const papers = [...document.querySelectorAll('.paper')]
 const samples = papers.map(paper => paper.querySelector('.sheet').cloneNode(true))
 const dialog = document.querySelector('dialog')
 const [previous, next, closeSample] = dialog.querySelectorAll('button')
+const demo = document.querySelector('#demo')
+const topics = document.querySelector('#topics')
+const choices = layouts.map((layout, i) => {
+  const label = layout.parentElement.cloneNode(true)
+  const choice = label.querySelector('input')
+  choice.name = 'prompt-layout'
+  layout.onchange = choice.onchange = () => arrange(i)
+  demo.querySelector('.switch').append(label)
+  return choice
+})
 let reading
 
-function arrange() {
-  const front = layouts.findIndex(input => input.checked)
+function arrange(front) {
+  layouts[front].checked = choices[front].checked = true
   papers.forEach((paper, i) => {
-    paper.dataset.position = (i - front + papers.length) % papers.length
+    const position = (i - front + papers.length) % papers.length
+    paper.dataset.position = position
+    paper.inert = position === 3
     paper.querySelector('button').tabIndex = i === front ? 0 : -1
   })
+
+  const { layout } = papers[front].dataset
+  const title = samples[front].querySelector('h1').textContent
+  demo.querySelector('.slip').dataset.layout = layout
+  demo.querySelector('.mast').textContent = title
+  demo.querySelector('#paper-name').textContent = title
+  demo.querySelector('#prompt-layout').textContent = layouts[front].parentElement.textContent.trim()
+  for (const style of demo.querySelectorAll('#prompt [data-layout]')) {
+    style.hidden = style.dataset.layout !== layout
+  }
+  demo.querySelector('[role=status]').textContent = ''
 }
 
 function read(index) {
   reading = (index + papers.length) % papers.length
-  const layout = layouts[reading].parentElement.textContent.trim()
-  dialog.querySelector('#sample-title').textContent = `${layout} · Fictional sample`
+  dialog.querySelector('#sample-title span').textContent = layouts[reading].parentElement.textContent.trim()
   dialog.querySelector('.reading').replaceChildren(samples[reading])
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
 }
 
-document.querySelector('.layouts').onchange = arrange
-arrange()
+arrange(layouts.findIndex(input => input.checked))
+topics.oninput = () => {
+  demo.querySelector('#coverage').textContent = topics.value.trim() || topics.placeholder
+}
 papers.forEach((paper, i) => {
   paper.querySelector('button').onclick = () => read(i)
 })
-document.querySelector('.read').onclick = () => read(layouts.findIndex(input => input.checked))
+for (const button of document.querySelectorAll('.read, .layout-row button')) {
+  button.onclick = () => read(layouts.findIndex(input => input.checked))
+}
 previous.onclick = () => read(reading - 1)
 next.onclick = () => read(reading + 1)
 closeSample.onclick = () => dialog.close()
+dialog.querySelector('a').onclick = () => {
+  dialog.close()
+  arrange(reading)
+}
 dialog.onclick = event => {
   if (event.target === dialog) dialog.close()
 }
@@ -40,20 +70,23 @@ dialog.onkeydown = event => {
   if (event.key === 'ArrowRight') next.click()
 }
 
-const statusLine = document.querySelector('[role=status]')
-let reset
-document.querySelector('.instructions').onchange = () => { statusLine.textContent = '' }
-for (const button of document.querySelectorAll('.command button')) {
-  button.onclick = async () => {
-    const code = button.previousElementSibling
-    clearTimeout(reset)
-    try {
-      await navigator.clipboard.writeText(code.textContent)
-      statusLine.textContent = 'Copied to clipboard.'
-    } catch {
-      window.getSelection().selectAllChildren(code)
-      statusLine.textContent = 'Copy the selected text to your clipboard.'
+for (const section of [demo, document.querySelector('#install')]) {
+  const statusLine = section.querySelector('[role=status]')
+  let reset
+  section.oninput = () => { statusLine.textContent = '' }
+  for (const button of section.querySelectorAll('[data-copy]')) {
+    const target = document.querySelector(button.dataset.copy)
+    button.onclick = async () => {
+      clearTimeout(reset)
+      try {
+        // Only the visible prompt paragraphs belong on the clipboard.
+        await navigator.clipboard.writeText(target.innerText)
+        statusLine.textContent = 'Copied to clipboard.'
+      } catch {
+        window.getSelection().selectAllChildren(target)
+        statusLine.textContent = 'Copy the selected text to your clipboard.'
+      }
+      reset = setTimeout(() => { statusLine.textContent = '' }, 3000)
     }
-    reset = setTimeout(() => { statusLine.textContent = '' }, 3000)
   }
 }

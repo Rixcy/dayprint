@@ -10,3 +10,7 @@
 # Reuse the cover artwork as readers switch between sample editions.
 /assets/*
   Cache-Control: public, max-age=3600
+
+# Chromium checks the favicon again on every in-page link.
+/mark.svg
+  Cache-Control: public, max-age=3600

@@ -18,7 +18,7 @@ const proofs = [
   // Sample bylines have no real articles to link to.
   const stories = order.map(i => ({ ...sample.stories[i], url: null }))
   const page = paperPage({ paper: { layout, title }, day: sample.day, id: 107, edition: 1, art, stories })
-  return `<div class="paper" data-position="${index}">
+  return `<div class="paper" data-layout="${layout}" data-position="${index}">
     <div class="proof" inert>${page}</div>
     <button type="button" aria-haspopup="dialog" aria-label="Read ${layout} sample"></button>
   </div>`
@@ -32,8 +32,10 @@ for (const file of ['site.css', 'site.js', '_headers', `${skill}/web/mark.svg`, 
   '../docs/dayprint.jpg', '../docs/setup.jpg']) {
   copyFileSync(file, `dist/${file.split('/').at(-1)}`)
 }
+// The Brief uses only a small round crop of the full-size illustration.
+copyFileSync('beacon.webp', 'dist/assets/beacon.webp')
 for (const file of ['stock.png', 'newsreader.woff2', 'italic-light.woff2', 'dmsans.woff2', 'bangers.woff2',
-  'unifraktur.woff2', 'train.webp', 'coffee.webp', 'cover-dish.webp', 'beacon.webp',
+  'unifraktur.woff2', 'train.webp', 'coffee.webp', 'cover-dish.webp',
   'panel-1.webp', 'panel-2.webp', 'panel-3.webp', 'panel-4.webp']) {
   copyFileSync(`${skill}/assets/${file}`, `dist/assets/${file}`)
 }
