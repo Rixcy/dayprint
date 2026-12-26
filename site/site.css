@@ -174,9 +174,6 @@ figure img { display: block; width: 100%; height: auto; border: 1px solid #191c1
 figure a { display: block; cursor: zoom-in; }
 figcaption { margin-top: 24px; text-align: center; font: italic 440 17px/1.35 var(--serif); }
 #install h2 + p { margin: 18px 0 22px; max-width: 38ch; }
-.access { display: flex; gap: 9px; font-size: 14px; max-width: 44ch; }
-.access svg { width: 17px; margin-top: 1px; }
-.access a { white-space: nowrap; }
 .instructions .switch { margin-bottom: 20px; color: var(--text); }
 .instructions:has(label:first-child :checked) #python, .instructions:has(label:last-child :checked) #agent { display: none; }
 .command { background: #1a1d20; gap: 8px; border-radius: 8px; color: white; margin-block: 16px; padding: 9px 9px 9px 20px; }
@@ -274,7 +271,7 @@ dialog::backdrop { background: #13161bc4; }
   #faq img { display: none; }
   #faq { gap: 4px; }
   .section h2 { font-size: 50px; }
-  #install h2 + p, .access { max-width: none; }
+  #install h2 + p { max-width: none; }
   .instructions [role=status] { position: static; }
 }
 @media (max-width: 650px) {
