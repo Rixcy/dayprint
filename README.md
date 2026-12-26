@@ -2,60 +2,83 @@
 
 <p align="center">
   <strong>A daily newspaper for one.</strong><br>
-  Your work, AI releases and world news on an illustrated front page you can read offline.
+  Read world news, AI releases and an optional work recap in one illustrated edition.<br>
+  <a href="https://dayprint.rickbooth.me">dayprint.rickbooth.me</a>
 </p>
 <p align="center">
   <a href="#install-the-skill">Install</a> ·
-  <a href="#design-your-paper">Setup wizard</a> ·
-  <a href="#run-with-python">Python CLI</a> ·
+  <a href="#try-it-without-an-agent">Try without an agent</a> ·
+  <a href="#design-your-paper">Layouts</a> ·
   <a href="#privacy">Privacy</a>
 </p>
 
 ## Install the skill
 
-Dayprint runs as an [Agent Skill](skills/printing-the-day/SKILL.md) or a standalone Python CLI. You need Python 3.10 or newer, time zone data and a modern browser. There’s nothing to build and no separate API key.
+Dayprint is an [Agent Skill](skills/printing-the-day/SKILL.md) for **Claude Code, Codex, Cursor, GitHub Copilot CLI, OpenCode and Amp**. You’ll need a browser and an agent that can run Python 3.10+ with time zone data. Dayprint doesn’t need a separate API key.
 
-In **Amp**, run this in the workspace where you want your paper:
+Run this in your project folder. The [installer](https://github.com/vercel-labs/skills) needs Git and Node.js 22.20+. Choose your agent and **Project** if prompted.
 
 ```sh
-amp skill add Rixcy/dayprint
+npx skills add Rixcy/dayprint
 ```
 
-Already downloaded the repo? Run `amp skill add ./` from its root instead.
+Open a new chat in that project and say **“Print my Dayprint.”** Your first request opens the [setup wizard](#design-your-paper) in your browser. Save your choices, then ask again for today’s paper.
 
-In **Claude Code**, copy [printing-the-day](skills/printing-the-day) into your project’s `.claude/skills/` and run `/printing-the-day`. Keep the whole folder together, including the scripts, fonts and illustrations.
+| Agent | Type in chat |
+| --- | --- |
+| Claude Code | `/printing-the-day` |
+| Codex CLI or IDE | `$printing-the-day` |
+| Cursor Agent | `/printing-the-day` |
+| Copilot CLI | `/printing-the-day` |
+| OpenCode | `@printing-the-day` |
+| Amp | `Print my Dayprint` |
+
+<details>
+<summary>Install without Node.js</summary>
+
+With a recent GitHub CLI, run `gh skill install Rixcy/dayprint printing-the-day` and choose your agent. In Amp you can also run `amp skill add Rixcy/dayprint`.
+
+To install by hand, copy the entire [printing-the-day folder](skills/printing-the-day) into `.claude/skills/` for Claude Code or `.agents/skills/` for the other agents above. Keep the scripts, fonts and illustrations alongside `SKILL.md`.
+
+</details>
+
+## Try it without an agent
+
+For a paper made from public news, you only need a browser, Python 3.10+ and time zone data. [Download the ZIP](https://github.com/Rixcy/dayprint/archive/refs/heads/main.zip), unzip it and run these commands from the folder containing this README:
+
+```sh
+cd skills/printing-the-day/scripts
+python3 dayprint.py serve
+```
+
+Choose a layout and at least one news topic, click **Save setup**, then **Print from public feeds**. Dayprint picks stories from [ten public feeds](skills/printing-the-day/scripts/wire.py), including BBC News, NASA and OpenAI, and links to the originals. This uses **no model tokens** and never reads your work accounts.
+
+Press Ctrl+C to stop the reader. Run `python3 dayprint.py serve` from the same `scripts` folder to reopen your archive.
 
 ## Design your paper
 
-In a new session, say **“Print my Dayprint.”** Your first request opens the setup wizard. Save your choices, then repeat the request to get today’s edition.
-
 ![Dayprint’s setup wizard previews a four-panel Comic strip with a fox reporter](docs/setup.jpg)
 
-1. Pick a classic **Broadsheet**, a **Magazine** with an illustrated cover, a **Comic strip** with one panel per story or a numbered **Briefing**. Or design your own with a nameplate, lead story layout, ink colour and up to three columns.
-2. Pick from AI, world news, technology and science. To include work, tell your agent exactly where to look, like “my pull requests in org/app” or “only #design and #release”.
+1. Choose a classic **Broadsheet**, a **Magazine** with an illustrated cover, a **Comic strip** with a fox reporter or a numbered **Briefing**. Or design your own with custom type, ink colour and up to three columns.
+2. Pick AI, world news, technology or science. To include work, tell your agent what it may read. Try “my pull requests in org/app” for GitHub or “only #design and #release” for Slack.
 3. Name your paper, set your time zone and choose today or yesterday for your work recap. Try an editor’s note like “Lead with decisions waiting on me, then cover AI coding tools.”
 
-Ask again on the same day and Dayprint offers to **update the latest edition**, **print another** or **preview tomorrow** using only what’s known now. In the reader, click the date to open your archive. Download a single HTML file for offline reading, or print the page to paper or PDF.
+Already printed today? You can **update the latest edition**, **keep it and print another** or **preview tomorrow** using what’s known now. Click the date to browse past editions. Download a single HTML file to read offline, or use the print button to save a PDF.
 
-## Run with Python
+## More ways to print
 
-The [CLI](skills/printing-the-day/scripts/dayprint.py) works on its own. Run these commands from the root of this repo.
+Run these [Python commands](skills/printing-the-day/scripts/dayprint.py) from the folder containing this README.
 
-### Read today’s news without an agent
-
-```sh
-python3 skills/printing-the-day/scripts/dayprint.py serve
-```
-
-Choose at least one news topic, save your setup and click **Print from public feeds**. Dayprint ranks recent stories from [ten RSS and Atom feeds](skills/printing-the-day/scripts/wire.py) locally and links to the originals. This uses **no model tokens**. Press Ctrl+C to stop the reader. Run `serve` again to return.
-
-### Print the sample offline
+<details>
+<summary>Read the sample paper offline</summary>
 
 ```sh
 python3 skills/printing-the-day/scripts/dayprint.py render < examples/edition.json > paper.html
 ```
 
 Open `paper.html` to read *The Night Mail*. To turn the same stories into a comic, change `"layout": "broadsheet"` to `"layout": "comic"` in [the sample](examples/edition.json) and run the command again. All illustrations ship with Dayprint. The sample stories and wizard previews are fictional.
+
+</details>
 
 <details>
 <summary>Send stories from your own app</summary>
