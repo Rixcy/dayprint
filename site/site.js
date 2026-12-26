@@ -27,10 +27,12 @@ function arrange(front) {
 
   const { layout } = papers[front].dataset
   const title = samples[front].querySelector('h1').textContent
+  const name = layouts[front].parentElement.textContent.trim()
+  document.querySelector('#request span').textContent = name.toLowerCase()
   demo.querySelector('.slip').dataset.layout = layout
   demo.querySelector('.mast').textContent = title
   demo.querySelector('#paper-name').textContent = title
-  demo.querySelector('#prompt-layout').textContent = layouts[front].parentElement.textContent.trim()
+  demo.querySelector('#prompt-layout').textContent = name
   for (const style of demo.querySelectorAll('#prompt [data-layout]')) {
     style.hidden = style.dataset.layout !== layout
   }
@@ -70,23 +72,29 @@ dialog.onkeydown = event => {
   if (event.key === 'ArrowRight') next.click()
 }
 
-for (const section of [demo, document.querySelector('#install')]) {
+for (const section of document.querySelectorAll('section:has([data-copy])')) {
   const statusLine = section.querySelector('[role=status]')
   let reset
-  section.oninput = () => { statusLine.textContent = '' }
+  const clear = () => {
+    statusLine.textContent = ''
+    section.querySelector('[data-copied]')?.removeAttribute('data-copied')
+  }
+  section.oninput = clear
   for (const button of section.querySelectorAll('[data-copy]')) {
     const target = document.querySelector(button.dataset.copy)
     button.onclick = async () => {
       clearTimeout(reset)
+      clear()
       try {
         // Only the visible prompt paragraphs belong on the clipboard.
         await navigator.clipboard.writeText(target.innerText)
+        button.setAttribute('data-copied', '')
         statusLine.textContent = 'Copied to clipboard.'
       } catch {
         window.getSelection().selectAllChildren(target)
         statusLine.textContent = 'Copy the selected text to your clipboard.'
       }
-      reset = setTimeout(() => { statusLine.textContent = '' }, 3000)
+      reset = setTimeout(clear, 3000)
     }
   }
 }

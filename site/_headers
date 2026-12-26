@@ -1,14 +1,17 @@
 /*
-  Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
 
-# Keep Cloudflare from injecting third-party scripts into the sample page.
+# Keep Cloudflare from injecting third-party scripts into the paper or newsstand.
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/read
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
-# Reuse the cover artwork as readers switch between sample editions.
+# The in-chat reader loads these public fonts and modules from a sandbox.
 /assets/*
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
 
 # Chromium checks the favicon again on every in-page link.

@@ -6,11 +6,28 @@
   <a href="https://dayprint.rickbooth.me">dayprint.rickbooth.me</a>
 </p>
 <p align="center">
-  <a href="#install-the-skill">Install</a> ·
+  <a href="#connect-via-mcp">Connect via MCP</a> ·
+  <a href="#install-the-skill">Install the skill</a> ·
   <a href="#try-it-without-an-agent">Try without an agent</a> ·
   <a href="#design-your-paper">Layouts</a> ·
   <a href="#privacy">Privacy</a>
 </p>
+
+## Connect via MCP
+
+**No install, GitHub account or API key needed.** In a chat that supports remote MCP servers, add a connector named **Dayprint**. Choose **Streamable HTTP** with no authentication and paste this server URL:
+
+```text
+https://dayprint.rickbooth.me/mcp
+```
+
+Then ask for a paper:
+
+> Print my Dayprint as a comic strip. Pick four recent stories about AI and space. Lead with a discovery.
+
+Your chat picks stories from [six public feeds](site/wire.js). Dayprint gives you a link to the paper, and chats that support MCP Apps can show it inline. Try asking for the same stories as a broadsheet, magazine or briefing. **Anyone with the link can read it** until the news update it uses is seven days old. Select **Print or save PDF** in the browser to keep a copy.
+
+For a work recap, custom layout or permanent archive, [install the local skill](#install-the-skill). Just curious? [Pick a layout and copy a one-off prompt](https://dayprint.rickbooth.me/#demo) to try in your chat without connecting anything.
 
 ## Install the skill
 
@@ -106,7 +123,9 @@ It writes `latest.html` in your Dayprint folder and skips days that already have
 
 ## Privacy
 
-**Work sources are off by default.** The wizard detects tools by name without reading or connecting accounts. For GitHub, Slack, Notion, calendars, agent threads and other work tools, you choose which to include and what your agent may read. Never enter passwords or tokens in the wizard.
+**Hosted editions use public news only.** The MCP server accepts topic filters, a news update ID, story numbers and a layout. It caches public stories on Cloudflare. The link carries your selection and reading order, so Dayprint doesn’t store a personal archive. Your chat’s usual usage limits and fees apply.
+
+**The local skill leaves work sources off by default.** The wizard detects tools by name without reading or connecting accounts. For GitHub, Slack, Notion, calendars, agent threads and other work tools, you choose which to include and what your agent may read. Never enter passwords or tokens in the wizard.
 
 Printing from public feeds never reads work accounts. When your agent writes an issue, it sees your preferences and the material it gathers through its existing tools. Your usual agent usage applies. Check **Sources** at the foot of the paper for missing coverage.
 
@@ -119,6 +138,17 @@ Please use fictional stories in examples and screenshots. Run the offline tests 
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+For the site and MCP server, use Node.js 22.19+ and run:
+
+```sh
+cd site
+npm ci
+npm test
+npm run build
+```
+
+Run `npm run preview` after building so the in-chat reader gets the same asset headers as the deployed Worker. Trigger the scheduled event in Cloudflare’s Local Explorer to populate the local news feed. Each five-minute slot checks one publisher. Readers share the cached results and never trigger a refresh.
 
 ---
 

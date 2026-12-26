@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your edition · Dayprint</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/paper.css">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="bar wrap" id="reader">
+    <a class="logo" href="/"><img src="/mark.svg" alt="" width="44" height="38">Dayprint</a>
+    <button class="cta" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+      Print or save PDF
+    </button>
+    <a class="cta" id="open" hidden>Open full paper ↗</a>
+  </header>
+  <main class="reading"></main>
+  <p id="notice" role="status">Opening your paper…</p>
+  <noscript>Turn on JavaScript to read this edition.</noscript>
+  <script src="/assets/paper.js"></script>
+  <script type="module" src="/assets/reader.js"></script>
+</body>
+</html>

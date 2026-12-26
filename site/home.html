@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dayprint · A daily newspaper for one</title>
-  <meta name="description" content="Turn world news, AI releases and an optional work recap into an illustrated newspaper. Try a one-off prompt in your AI chat or install Dayprint for daily editions.">
+  <meta name="description" content="Ask your AI chat for an illustrated newspaper of world news, AI releases, technology and science. Connect Dayprint via MCP without installing anything, or use the local skill for a work recap.">
   <link rel="canonical" href="https://dayprint.rickbooth.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dayprint · A daily newspaper for one">
@@ -30,17 +30,17 @@
   <header class="bar wrap">
     <a class="logo" href="#top"><img src="mark.svg" alt="" width="44" height="38">Dayprint</a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a>
+      <a href="#demo">Try it once</a>
+      <a href="#install">Install the skill</a>
       <a href="#faq">FAQ</a>
-      <a href="#install">Install</a>
-      <a class="cta" href="#demo">Try it once <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="cta" href="#connect"><span>Connect<span> via MCP</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="title">
       <h1 id="title">A daily newspaper <em>for one.<svg viewBox="0 0 268 20" aria-hidden="true"><path d="M3 16C65 2 194-5 264 9c3 1 1 4-3 4C198 6 102 6 5 19c-4 1-7-2-2-3"/></svg></em></h1>
-      <p>Dayprint is a skill for your AI agent. Turn world news, AI releases and your work into one illustrated edition.</p>
+      <p>Ask your AI chat for an illustrated paper of world news, AI releases and science. No installation needed.</p>
       <div id="editions" class="newsstand">
         <fieldset class="switch layouts" aria-label="Sample layout">
           <label><input type="radio" name="layout" checked><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 11h4v6H7zm8 0h2m-2 3h2m-2 3h2"/></svg>Broadsheet</label>
@@ -54,10 +54,31 @@
       </div>
     </section>
 
+    <section id="connect" class="wrap section" aria-labelledby="connect-title">
+      <div>
+        <h2 id="connect-title">Connect via <em>MCP.</em></h2>
+        <p>Use Dayprint in any chat that supports remote MCP servers. You don’t need a download, a GitHub account or a Dayprint API key.</p>
+        <p>Hosted editions use public news only. For a work recap or an archive, <a href="#how">use the local skill</a>.</p>
+      </div>
+      <div class="instructions">
+        <ol>
+          <li><h3>Add a remote server.</h3>
+            <p>In your chat’s connector settings, name it <strong>Dayprint</strong> and paste this URL. If asked, choose <strong>Streamable HTTP</strong> and no authentication.</p>
+            <div class="command"><code id="endpoint">https://dayprint.rickbooth.me/mcp</code><button data-copy="#endpoint" aria-label="Copy MCP server URL"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          </li>
+          <li><h3>Ask for your first paper.</h3>
+            <div class="command example"><p id="request">Print my Dayprint as a <span>broadsheet</span>. Pick four recent stories about AI and space. Lead with a discovery.</p><button data-copy="#request" aria-label="Copy Dayprint request"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+            <p>Read it in a compatible chat or open the link in your browser. Editions last seven days. Save a PDF to keep yours.</p>
+          </li>
+        </ol>
+        <span role="status"></span>
+      </div>
+    </section>
+
     <section id="demo" class="wrap section" aria-labelledby="demo-title">
       <div>
         <h2 id="demo-title">Try it <em>once.</em></h2>
-        <p>Paste the prompt into your AI chat. The Dayprint skill uses the sample’s layout and artwork. Without the skill, ChatGPT or Claude can make a preview in the same style.</p>
+        <p>Choose your topics and paste the prompt into your chat. It uses <a href="#connect">Dayprint MCP</a> or the local skill if available. Otherwise, your chat can make a preview in the same style.</p>
         <div class="choices">
           <div class="layout-row">
             <span id="layout-label">Layout</span>
@@ -77,13 +98,14 @@
         <div class="rule"><span>Your prompt</span><span id="prompt-layout">Broadsheet</span></div>
         <div id="prompt">
           <p>Make a one-off <strong>Dayprint</strong> edition of “<span id="paper-name">The Night Mail</span>” for today.<br>Topics: <span id="coverage">World news, AI releases</span></p>
-          <p>If you have the printing-the-day skill, use dayprint.py render and return one offline HTML file. Skip installation, setup and archiving.</p>
           <p data-layout="broadsheet">Use the broadsheet layout: a blackletter masthead, a woodcut of a train beside the lead, blue rules and three columns below.</p>
           <p data-layout="magazine" hidden>Use the magazine layout: a full-bleed illustrated cover with a radio dish, a cream masthead, an italic cover line and two columns.</p>
           <p data-layout="comic" hidden>Use the comic layout: an original fox reporter, one halftone panel per story, headlines in speech balloons and factual captions.</p>
           <p data-layout="brief" hidden>Use the brief layout: numbered stories in one column, dark green ink, fine rules and a lighthouse in a circular frame.</p>
-          <p>Find up to four verified stories from the past 24 hours. Use only public sources. Don’t access my accounts. If you can’t browse, ask me to paste dated articles and links first.</p>
+          <p>Use only public sources. Don’t access my accounts. If Dayprint MCP is connected, choose up to four recent stories from dayprint_headlines, call print_dayprint and return the full link. Stop there.</p>
+          <p>Otherwise, find up to four verified stories from the past 24 hours. If you can’t browse, ask me to paste dated articles and links first.</p>
           <p>Give each story a headline and two sentences on what happened and why it matters. Link to the original source with its publication date.</p>
+          <p>With the printing-the-day skill, use dayprint.py render to return one offline HTML file. Skip installation, setup and archiving.</p>
           <p>If you can’t run Dayprint, label the result “Dayprint-style preview”. Use printable, mobile-friendly HTML with inline CSS and original SVG art, no scripts or external assets. If you can’t create files, lay it out in chat.</p>
         </div>
       </div>
@@ -91,7 +113,7 @@
 
     <section id="how" class="wrap section">
       <div>
-        <h2>How it works</h2>
+        <h2>The local skill</h2>
         <ol>
           <li><h3>Design your front page.</h3>
             <p>Name your paper. Pick one of four layouts or set the type, ink colour and columns yourself.</p></li>
@@ -109,9 +131,9 @@
 
     <section id="install" class="wrap section">
       <div>
-        <h2>Get Dayprint</h2>
+        <h2>Install locally</h2>
         <p>Both options need a browser and Python 3.10 or newer with time zone data.</p>
-        <p class="access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span>Private preview. To install, you’ll need access to <a href="https://github.com/Rixcy/dayprint">Rixcy/dayprint on GitHub</a>. Anyone can <a href="#demo">try the prompt</a> or <a href="#editions">read the samples</a>.</span></p>
+        <p class="access"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span>The local skill is in private preview. You’ll need access to <a href="https://github.com/Rixcy/dayprint">Rixcy/dayprint on GitHub</a>. Anyone can <a href="#connect">connect via MCP</a> or <a href="#demo">try the prompt</a>.</span></p>
       </div>
       <div class="instructions">
         <fieldset class="switch" aria-label="Installation method">
@@ -141,19 +163,19 @@ python3 dayprint.py serve</code><button data-copy="#python code" aria-label="Cop
       <div>
         <details>
           <summary>What can Dayprint read?</summary>
-          <p>The public edition draws from ten feeds, including BBC News, NASA and OpenAI. Work sources are off by default. You can let your agent use its existing connections for a specific scope, like your pull requests in one repository. Setup doesn’t read your accounts.</p>
+          <p>The hosted MCP checks UN News, NASA, OpenAI, Google, GitHub Changelog and Claude Code releases every 30 minutes. It offers stories from the last week and never connects to your work accounts. The local skill has ten feeds and can include work you explicitly allow.</p>
         </details>
         <details>
           <summary>Where does my paper live?</summary>
-          <p>Dayprint saves your settings and archive on the machine running it. When your agent writes an edition, it sees your preferences and the material it gathers. Keep your archive and exports private. Turning a source off won’t erase past coverage.</p>
+          <p>The hosted service caches public stories. Your link holds their order and layout. Anyone with the link can read the paper for seven days from that news update. The local skill saves preferences and editions on your machine. Keep your archive and exports private.</p>
         </details>
         <details>
           <summary>Do I need an AI subscription?</summary>
-          <p>No. Python can print from public feeds without a model or an API key. If you use an agent for a personalised edition, its usual usage and fees apply.</p>
+          <p>Dayprint doesn’t charge for a model. Your chat’s usual access rules, usage and fees apply when you connect it. Python can print from public feeds without a model or an API key.</p>
         </details>
         <details>
           <summary>Can I print more than once a day?</summary>
-          <p>Yes. Update the latest edition, keep it and print another, or preview tomorrow with what’s known now. Open the date in the reader to revisit earlier editions.</p>
+          <p>Yes. Ask your chat for another selection or a new layout. With the local skill you can also update an edition, preview tomorrow or revisit earlier papers in your archive.</p>
         </details>
         <details>
           <summary>Can it be ready every morning?</summary>
@@ -166,7 +188,7 @@ python3 dayprint.py serve</code><button data-copy="#python code" aria-label="Cop
   <footer class="bar wrap">
     <a class="logo" href="#top"><img src="mark.svg" alt="" width="44" height="38">Dayprint</a>
     <span>By Rick Booth · <a href="licenses.txt">Licences</a></span>
-    <a href="#install">Get Dayprint <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#connect">Get Dayprint <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 
   <dialog aria-labelledby="sample-title">
